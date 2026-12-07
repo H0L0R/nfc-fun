@@ -8,43 +8,6 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080b15;color:#edf2ff;font-family:system-ui,-apple-system,sans-serif}body{min-height:100dvh}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid #b6e4ff;outline-offset:4px}#home{max-width:760px;margin:auto;padding:clamp(24px,6vw,60px) 20px 40px}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:.24em;color:#9daaca}h1{font-size:clamp(44px,11vw,84px);line-height:1;margin:18px 0;letter-spacing:-.07em}p{line-height:1.55;color:#abb8d2}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:32px 0}.tile{display:flex;flex-direction:column;gap:12px;min-height:170px;padding:20px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#191f32,#0c1020)}.tile:hover{border-color:#a8b9ff}.tile span{font-size:32px;color:#b5c5fc}.tile b{font-size:21px}.tile small{color:#aab8d2;line-height:1.4}.note{font-size:12px;color:#8996b0}#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate}#stage[hidden],#home[hidden]{display:none}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:none}.panel{width:min(90%,420px);text-align:center;pointer-events:none}.panel button{pointer-events:auto}.panel h2{font-size:clamp(26px,8vw,48px);letter-spacing:-.04em;margin:12px 0}.panel .symbol{font-size:76px;line-height:1.2}.panel p{color:inherit;opacity:.75}.action,.hint{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;font-size:12px;color:#c2c9e6;pointer-events:none;letter-spacing:.1em}.terminal{color:#83ffc4;font-family:ui-monospace,monospace}.terminal h2{font-size:clamp(22px,6vw,36px);letter-spacing:.08em}.scanbox{position:relative;margin:0 auto 24px;width:132px;height:132px;border:1px solid #83ffc477;border-radius:28px;display:grid;place-items:center;overflow:hidden}.scanline{position:absolute;inset:0 0 auto;height:2px;background:#83ffc4;box-shadow:0 0 22px 4px #83ffc4;animation:sweep 1.8s linear infinite}.done .scanline{display:none}@keyframes sweep{from{top:0}to{top:100%}}.track{height:3px;background:#83ffc422;margin:20px auto;width:80%}.bar{height:100%;background:#83ffc4;width:0;transition:width 1.6s linear}.done .bar{width:100%}.quest{background:#171c32cc;border:1px solid #b3baff30;padding:32px 22px;border-radius:24px}.quest h2{font-size:clamp(22px,6vw,32px);line-height:1.35}.game{background:#0b1120cc;padding:20px;border:1px solid #ffffff22;border-radius:24px}.board{pointer-events:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cell{border:1px solid #ffffff22;background:#222d43;border-radius:12px;aspect-ratio:1;font-size:24px;padding:0;touch-action:manipulation}.cell.active{background:#93f5ca;color:#101a25;box-shadow:0 0 18px #93f5ca50}.game h2{font-size:26px}.game p{margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* Laboratory archive */
-#stage.lab{display:block;background:#080507;color:#f5e1e3;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;--red:#ff3b4e;--muted:#a97d83;--line:#482029;--top: max(16px, env(safe-area-inset-top))}
-.lab #canvas,.lab #panel,.lab #hint{display:none}
-.lab-shell{min-height:100dvh;max-width:980px;margin:auto;padding:calc(var(--top) + 60px) 18px max(24px,env(safe-area-inset-bottom));position:relative;background:radial-gradient(ellipse at 50% 0%,#2b0b13 0,transparent 58%)}
-.lab-shell::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#ff344008 1px,transparent 1px),linear-gradient(90deg,#ff344008 1px,transparent 1px);background-size:28px 28px}
-.lab-intro{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:4;background:#080507;transition:opacity .45s;pointer-events:none}
-.lab-intro b{font-size:clamp(23px,6vw,42px);letter-spacing:.14em;color:var(--red);font-weight:600;text-shadow:0 0 24px #ff263c55}
-.lab-intro small{margin-top:14px;color:#a45a64;font-size:10px;letter-spacing:.28em}
-.lab-beam{position:fixed;left:0;right:0;top:0;height:2px;z-index:6;background:#ff4d5e;box-shadow:0 0 14px 3px #ff243c88;animation:lab-sweep .95s cubic-bezier(.45,.05,.35,1) forwards;pointer-events:none}
-@keyframes lab-sweep{from{top:0}to{top:100%}}
-.lab-welcome{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:.32em;font-size:clamp(17px,5.1vw,38px);font-weight:600;opacity:0;transition:top .72s cubic-bezier(.2,.8,.2,1),font-size .72s,opacity .28s;color:#ffe4e7}
-.lab-welcome span:last-child{color:var(--red)}.lab-welcome .greet{transition:opacity .22s,max-width .3s;max-width:14em;overflow:hidden}
-.lab-welcome .bang{transition:opacity .22s,max-width .3s;max-width:1em;overflow:hidden}
-.lab.welcoming .lab-intro,.lab.settled .lab-intro{opacity:0}
-.lab.welcoming .lab-welcome{opacity:1}.lab.docking .lab-welcome,.lab.settled .lab-welcome{top:calc(var(--top) + 17px);font-size:15px;opacity:1}
-.lab.settled .greet,.lab.settled .bang{opacity:0;max-width:0}
-.lab-header{position:fixed;left:0;right:0;top:0;z-index:3;height:calc(var(--top) + 43px);padding:var(--top) 18px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#10080bea;opacity:0;transition:opacity .35s}
-.lab-header strong{font-size:13px;color:var(--red);letter-spacing:.12em}.lab-header small{font-size:10px;color:#c4848c;letter-spacing:.08em}
-.lab.settled .lab-header{opacity:1}
-.lab-files{position:relative;opacity:0;transform:translateY(25px);transition:opacity .55s,transform .55s;visibility:hidden}
-.lab.settled .lab-files{opacity:1;transform:none;visibility:visible}
-.lab-kicker{color:var(--red);font-size:10px;letter-spacing:.22em;margin:10px 0}
-.lab-files h1{font-family:inherit;font-weight:600;font-size:clamp(28px,7vw,46px);letter-spacing:-.06em;line-height:1.12;margin:12px 0}
-.lab-sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 22px}
-.lab-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
-.lab-meta div{padding:12px;border:1px solid var(--line);background:#140a0e}
-.lab-meta small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em;margin-bottom:7px}.lab-meta b{font-size:12px;color:#f06b77;font-weight:500}
-.lab-explorer{border:1px solid var(--line);background:#0d080a}.lab-path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:13px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#ca858d;overflow-wrap:anywhere}
-.lab-path button{border:0;background:transparent;color:var(--red);padding:5px 3px;text-align:left}.lab-list{display:grid}
-.lab-entry{display:grid;grid-template-columns:33px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;width:100%;min-height:65px;border:0;border-bottom:1px solid #35151c;background:transparent;padding:10px 12px;color:#f4dce0}
-.lab-entry:last-child{border-bottom:0}.lab-entry:active,.lab-entry:hover{background:#251016}.lab-entry .file-icon{width:30px;height:30px;color:var(--red);display:grid;place-items:center}.lab-entry .file-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.lab-entry b{font-size:13px;font-weight:500;overflow-wrap:anywhere}.lab-entry small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.lab-entry .chev{color:#d36472;font-size:16px}.lab-foot{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#a35b64;letter-spacing:.07em;margin-top:18px}
-.lab-reader{position:fixed;inset:0;z-index:8;background:#080507e8;display:grid;align-items:end;justify-items:center;padding:12px;backdrop-filter:blur(6px)}.lab-reader[hidden]{display:none}
-.lab-doc{width:min(100%,680px);max-height:88dvh;overflow:auto;border:1px solid #8e303e;background:#160b10;padding:18px;box-shadow:0 0 30px #ff263c15}
-.lab-dochead{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.lab-dochead b{font-size:14px;overflow-wrap:anywhere;color:var(--red)}.lab-dochead button{background:#32131c;border:1px solid #72303c;padding:8px 12px;color:#ffd9df}.lab-doc pre{font-family:inherit;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#f0c4ca;margin:18px 0}
-@media(min-width:700px){.lab-meta{grid-template-columns:repeat(4,1fr)}.lab-reader{align-items:center}.lab-shell{padding-left:32px;padding-right:32px}}
-@media(prefers-reduced-motion:reduce){.lab-beam{animation:none;display:none}.lab-welcome,.lab-files,.lab-intro,.lab-header{transition:none}}
-
 </style>
 </head>
 <body>
@@ -52,7 +15,7 @@
 <main id="stage" hidden><canvas id="canvas" aria-hidden="true"></canvas><section id="panel" class="panel"></section><div id="hint" class="hint"></div></main>
 <script>
 'use strict';
-const modes=[['access','◈','Секретный пропуск','Внутренний архив секретной лаборатории.'],['space','✦','Гиперпространство','Космический полёт. Удерживай палец для ускорения.'],['aurora','◎','Северное сияние','Светящиеся частицы следуют за пальцем.'],['quest','◇','Случайный квест','Небольшое задание на сегодня.'],['game','⊞','Поймай сигнал','20 секунд на проверку реакции.'],['random','⤨','Сюрприз','Случайный эксперимент при каждом открытии.']];
+const modes=[['access','◈','TerraGroup Labs','Терминал двухэтапного доступа по NFC-картам.'],['space','✦','Гиперпространство','Космический полёт. Удерживай палец для ускорения.'],['aurora','◎','Северное сияние','Светящиеся частицы следуют за пальцем.'],['quest','◇','Случайный квест','Небольшое задание на сегодня.'],['game','⊞','Поймай сигнал','20 секунд на проверку реакции.'],['random','⤨','Сюрприз','Случайный эксперимент при каждом открытии.']];
 const $=id=>document.getElementById(id);
 for(const [id,icon,title,desc] of modes){const a=document.createElement('a');a.className='tile';a.href='?mode='+id;a.innerHTML='<span>'+icon+'</span><b>'+title+'</b><small>'+desc+'</small>'; $('cards').append(a)}
 let mode=new URLSearchParams(location.search).get('mode');
@@ -81,7 +44,7 @@ function start(){
   const dots=Array.from({length:130},()=>({x:rand(0,W),y:rand(0,H),vx:0,vy:0,h:rand(150,300),r:rand(1,3)}));bg('#080c1a');
   animate((t,dt)=>{bg(reduced?'#080c1a':'rgba(8,12,26,.14)');ctx.globalCompositeOperation='lighter';for(const p of dots){if(!reduced){const dx=px-p.x,dy=py-p.y,d=Math.max(30,Math.hypot(dx,dy));p.vx=(p.vx+dx/d*.12*dt+Math.sin(t*.001+p.h)*.04)*.98;p.vy=(p.vy+dy/d*.12*dt+Math.cos(t*.001+p.h)*.04)*.98;p.x+=p.vx*dt;p.y+=p.vy*dt}const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,12);g.addColorStop(0,'hsla('+p.h+',90%,70%,.8)');g.addColorStop(1,'hsla('+p.h+',90%,50%,0)');ctx.fillStyle=g;ctx.fillRect(p.x-12,p.y-12,24,24)}ctx.globalCompositeOperation='source-over'});
  }else if(mode==='access'){
-  laboratory(reduced);
+  location.replace('labs.html?entry=umbrella');
  }else if(mode==='quest'){
   const quests=['Найди три предмета одного цвета.','Придумай название несуществующей планеты.','Нарисуй робота за 30 секунд.','Сделай фото необычной тени.','Найди предмет, которым давно не пользовался.','Придумай суперспособность для обычной ложки.','Изобрази кота одной непрерывной линией.','Назови пять вещей, которые поместятся в карман.','Придумай имя для космического корабля.','Устрой минуту отдыха.'];
   panel.classList.add('quest');panel.innerHTML='<div class="eyebrow">SIDE QUEST / +10 XP</div><div class="symbol">◇</div><h2 id="task" role="status"></h2><button class="action" id="next">Другое задание</button>';
@@ -93,57 +56,6 @@ function start(){
   function update(){let left=Math.max(0,Math.ceil((deadline-performance.now())/1000));$('score').textContent='Очки: '+score+' · '+left+' с';if(!left){clearInterval(timer);running=false;best=Math.max(best,score);cells.forEach(b=>{b.disabled=true;b.classList.remove('active');b.textContent=''});$('score').textContent='Результат: '+score+' · Рекорд: '+best;$('play').disabled=false;$('play').textContent='Ещё раз'}}
   $('play').onclick=()=>{clearInterval(timer);score=0;running=true;deadline=performance.now()+20000;$('play').disabled=true;cells.forEach(b=>b.disabled=false);target();update();timer=setInterval(update,100)};
  }
-}
-
-function laboratory(reduced){
- const stage=$('stage');stage.classList.add('lab');
- stage.insertAdjacentHTML('beforeend',`<div class="lab-intro"><b>ДОСТУП ОТКРЫТ</b><small>КОНТУР 07 / ВНУТРЕННЯЯ СЕТЬ</small></div><div class="lab-beam" aria-hidden="true"></div><div class="lab-welcome" role="status"><span class="greet">Добро пожаловать,</span><span>пользователь<span class="bang">!</span></span></div><header class="lab-header"><strong>ADMIN</strong><small>● ONLINE</small></header><div class="lab-shell"><section class="lab-files"><div class="lab-kicker">ОБЪЕКТ 07 / СЕКТОР R</div><h1>Лабораторный<br>архив</h1><p class="lab-sub">Внутренняя файловая система · Уровень допуска 05</p><div class="lab-meta"><div><small>ДОСТУП</small><b>ОТКРЫТ</b></div><div><small>СЕССИЯ</small><b>АКТИВНА</b></div><div><small>УЗЕЛ</small><b>R-07 / CORE</b></div><div><small>АРХИВ</small><b>ПОДКЛЮЧЁН</b></div></div><div class="lab-kicker">01 / ФАЙЛОВАЯ СИСТЕМА</div><div class="lab-explorer"><nav class="lab-path" id="labPath" aria-label="Путь к папке"></nav><div class="lab-list" id="labList"></div></div><footer class="lab-foot"><span>R-07 / INTERNAL</span><span id="labCount"></span></footer></section></div><div class="lab-reader" id="labReader" hidden><section class="lab-doc" role="dialog" aria-modal="true" aria-labelledby="labDocTitle"><div class="lab-dochead"><b id="labDocTitle"></b><button id="labClose">Закрыть</button></div><pre id="labDocText"></pre></section></div>`);
- const tree={
-  'ПРОЕКТЫ':{
-   'ORION-07.txt':'ОБЪЕКТ 07 / ПРОЕКТ ORION\nГриф: ВНУТРЕННЕЕ ПОЛЬЗОВАНИЕ\n\nЦель: изучение неизвестного светового явления в изолированной камере.\n\nОбразец сохраняет слабое свечение после отключения источника питания. Причина эффекта не установлена.\n\nСледующий этап: повторная регистрация спектра.',
-   'ECHO-12.txt':'ПРОЕКТ ECHO / 12\n\nАвтономный акустический модуль.\nВ ходе испытаний обнаружен повторяющийся сигнал с интервалом 47 секунд.\n\nМатериалы переданы в сектор аналитики.',
-   'PROJECT_INDEX.log':'РЕЕСТР ПРОЕКТОВ\nORION-07  — активен\nECHO-12   — анализ\nVECTOR-03 — архив\n\nКонец записи.'
-  },
-  'ЭКСПЕРИМЕНТЫ':{
-   'TEST_041.log':'ЖУРНАЛ ИСПЫТАНИЯ 041\n\n09:00 — Камера подготовлена.\n09:12 — Запись начата.\n09:18 — Обнаружено свечение.\n09:24 — Сигнал стабилизирован.\n09:30 — Опыт завершён.\n\nПримечание: результаты требуют повторения.',
-   'SAMPLE_R7.txt':'ОБРАЗЕЦ R-7\n\nОписание: тёмный стекловидный фрагмент.\nМесто хранения: камера 03.\nСостояние: стабильно.\n\nНаблюдения: при слабом освещении видна красная люминесценция.'
-  },
-  'ПЕРСОНАЛ':{
-   'SHIFT_B.txt':'СМЕНА B / ОБЪЕКТ 07\n\nРуководитель: оператор K-04\nАналитик: оператор M-12\nТехнический специалист: оператор R-09\n\nПередача смены завершена.'
-  },
-  'ОТЧЁТЫ':{
-   'REPORT_017.txt':'ОТЧЁТ № 017\n\nОборудование функционирует штатно.\nАрхив синхронизирован.\nНаблюдение за объектом ORION продолжается.\n\nСтатус: принят.',
-   'INCIDENT_06.log':'ИНЦИДЕНТ 06\n\nВ секторе R зарегистрирован кратковременный сбой освещения.\nРезервная система активирована.\nПовторных отклонений не обнаружено.\n\nЗапись закрыта.'
-  },
-  'АРХИВ':{
-   'VECTOR-03.txt':'ПРОЕКТ VECTOR / 03\n\nИсследование завершено.\nПервичные материалы перемещены в архив.\nДальнейшие испытания не запланированы.',
-   'TRANSFER.log':'ЖУРНАЛ АРХИВА\n\nПакет 017 — принят\nПакет 018 — принят\nКонтроль целостности — завершён'
-  },
-  'README.txt':'ОБЪЕКТ 07 / ВНУТРЕННЯЯ СЕТЬ\n\nДобро пожаловать в лабораторный архив.\nВыберите каталог для просмотра документов.\n\nРежим доступа: чтение.\nИдентификатор сессии: R07-ADMIN.'
- };
- const folderIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l2 3h10v12H3z"/><path d="M3 11h18"/></svg>';
- const docIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 13h8M8 17h6"/></svg>';
- let path=[],lastFocus=null;
- const reader=$('labReader'), close=$('labClose');
- function render(){
-  let node=tree;for(const part of path)node=node[part];
-  const nav=$('labPath');nav.replaceChildren();
-  const crumbs=['ROOT',...path];crumbs.forEach((name,i)=>{if(i){const slash=document.createElement('span');slash.textContent='/';nav.append(slash)}const b=document.createElement('button');b.textContent=name;b.onclick=()=>{path=path.slice(0,i);render()};if(i===crumbs.length-1)b.setAttribute('aria-current','page');nav.append(b)});
-  const list=$('labList');list.replaceChildren();
-  for(const [name,value] of Object.entries(node)){
-   const isFolder=typeof value==='object';const b=document.createElement('button');b.className='lab-entry';
-   const icon=document.createElement('span');icon.className='file-icon';icon.innerHTML=isFolder?folderIcon:docIcon;
-   const body=document.createElement('span');const title=document.createElement('b');title.textContent=name;const meta=document.createElement('small');meta.textContent=isFolder?'КАТАЛОГ · '+Object.keys(value).length+' объектов':'ДОКУМЕНТ · READ ONLY';body.append(title,meta);
-   const chev=document.createElement('span');chev.className='chev';chev.textContent='›';b.append(icon,body,chev);
-   b.onclick=()=>{if(isFolder){path.push(name);render()}else{lastFocus=b;$('labDocTitle').textContent=name;$('labDocText').textContent=value;reader.hidden=false;close.focus()}};
-   list.append(b);
-  }$('labCount').textContent='ОБЪЕКТОВ: '+Object.keys(node).length;
- }
- function dismiss(){reader.hidden=true;lastFocus?.focus()}
- close.onclick=dismiss;reader.addEventListener('click',e=>{if(e.target===reader)dismiss()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!reader.hidden)dismiss()});
- render();
- function reveal(){stage.classList.add('welcoming');stage.querySelector('.lab-beam').remove();setTimeout(()=>{stage.classList.add('docking');setTimeout(()=>{stage.classList.add('settled');stage.querySelector('.lab-intro').remove()},reduced?0:730)},reduced?0:1000)}
- setTimeout(reveal,reduced?0:1000);
 }
 
 </script>
